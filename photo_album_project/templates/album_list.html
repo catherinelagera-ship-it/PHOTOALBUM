@@ -1,0 +1,59 @@
+{% extends 'base.html' %} {% block title %}Albums{% endblock %} {% block content
+%}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="mb-2">My Albums</h1>
+    <p class="text-light">Store your favorite memories beautifully.</p>
+  </div>
+
+  <a href="{% url 'album_create' %}" class="btn btn-primary">
+    <i class="fas fa-plus"></i>
+    Create Album
+  </a>
+</div>
+
+<div class="photo-grid">
+  {% for album in albums %}
+
+  <div class="card">
+    <div class="photo-item">
+      {% if album._image %}
+        <img src="{{ album._image.url }}" alt="{{ album.title }}">
+      {% else %}
+        <div class="d-flex align-items-center justify-content-center bg-dark text-muted" style="height: 260px;">
+          <i class="fas fa-image fa-3x"></i>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card-body">
+      <h3>{{ album.title }}</h3>
+      
+      <p class="text-muted small"><i class="fas fa-images me-1"></i> {{ album.photos.count }} photos</p>
+      
+      <p>{{ album.description }}</p>
+
+      <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'file-detail' album.pk %}" class="btn-brown">View</a>
+        <a href="{% url 'file-edit' album.pk %}" class="btn-brown-outline">Edit</a>
+        <a href="{% url 'file-delete' album.pk %}" class="btn-brown-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+
+  {% empty %}
+
+  <div class="card col-12">
+    <div class="card-body text-center">
+      <h3>No albums yet</h3>
+      <p>Create your first album now.</p>
+    </div>
+  </div>
+
+  {% endfor %}
+</div>
+  {% endfor %}
+</div>
+
+{% endblock %}

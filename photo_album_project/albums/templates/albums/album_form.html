@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Edit{% else %}Create{% endif %} Album - PhotoAlbum{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animate-in">
+    <div class="col-md-8 col-lg-6">
+        <div class="card p-0 overflow-hidden">
+            <!-- Header Banner -->
+            <div class="p-4 p-md-5 text-white position-relative overflow-hidden" 
+                 style="background: linear-gradient(135deg, #6366f1, #ec4899);">
+                <div class="position-relative" style="z-index: 1;">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                             style="width: 60px; height: 60px; background: rgba(255,255,255,0.2);">
+                            <i class="fas fa-{% if object %}edit{% else %}plus{% endif %} fa-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">{% if object %}Edit Album{% else %}Create New Album{% endif %}</h3>
+                            <p class="mb-0 opacity-75">{% if object %}Update your collection{% else %}Start a new photo story{% endif %}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 p-md-5">
+                <form method="post" action="">
+                    {% csrf_token %}
+                    
+                    <!-- Album Title -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-heading me-2 text-primary"></i>Album Title
+                        </label>
+                        <input type="text" name="title" class="form-control form-control-lg" 
+                               value="{{ object.title|default:'' }}" 
+                               placeholder="e.g., Summer Vacation 2024" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-align-left me-2 text-success"></i>Description
+                        </label>
+                        <textarea name="description" class="form-control" rows="4" 
+                                  placeholder="Tell the story behind this album...">{{ object.description|default:'' }}</textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn btn-primary btn-lg flex-fill">
+                            <i class="fas fa-{% if object %}save{% else %}plus-circle{% endif %} me-2"></i>
+                            {% if object %}Save Changes{% else %}Create Album{% endif %}
+                        </button>
+                        <a href="{% url 'album_list' %}" class="btn btn-outline-secondary btn-lg">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

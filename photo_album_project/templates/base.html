@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}E-Photo Album{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --cream: #f5ebe0;
+        --soft-cream: #ebdbd5;
+
+        --brown: #6d4c41;
+        --dark-brown: #4e342e;
+        --deep-brown: #2b1d18;
+
+        --glass: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.08);
+
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+        --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.35);
+      }
+      body {
+        color: var(--cream);
+      }
+
+      /* FORCE TEXT INSIDE CARDS TO BE READABLE */
+      .card,
+      .card * {
+        color: var(--cream) !important;
+      }
+
+      /* TABLE TEXT FIX */
+      table,
+      table td,
+      table th {
+        color: var(--cream) !important;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+
+        font-family: "Segoe UI", sans-serif;
+
+        color: var(--cream);
+
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(141, 110, 99, 0.2),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(78, 52, 46, 0.35),
+            transparent 40%
+          ),
+          linear-gradient(135deg, #120b09, #1f1411, #2d1f1b);
+      }
+
+      /* ================= NAVBAR ================= */
+
+      .navbar {
+        width: 94%;
+
+        margin: 20px auto;
+
+        border-radius: 26px;
+
+        background: rgba(255, 255, 255, 0.05);
+
+        backdrop-filter: blur(18px);
+
+        border: 1px solid var(--border);
+
+        box-shadow: var(--shadow);
+
+        padding: 16px 28px;
+      }
+
+      .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: 800;
+
+        letter-spacing: 1px;
+
+        color: var(--cream) !important;
+      }
+
+      .navbar-brand i {
+        margin-right: 10px;
+      }
+
+      .nav-link {
+        color: var(--soft-cream) !important;
+        font-weight: 500;
+        transition: 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: white !important;
+      }
+
+      .navbar-toggler {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+      }
+
+      /* ================= MAIN WRAPPER ================= */
+
+      .main-wrapper {
+        width: 94%;
+
+        margin: auto;
+
+        display: grid;
+
+        grid-template-columns: 260px 1fr;
+
+        gap: 25px;
+
+        padding-bottom: 40px;
+      }
+
+      /* ================= SIDEBAR ================= */
+
+      .sidebar {
+        background: var(--glass);
+
+        backdrop-filter: blur(18px);
+
+        border: 1px solid var(--border);
+
+        border-radius: 28px;
+
+        padding: 30px 20px;
+
+        height: fit-content;
+
+        position: sticky;
+
+        top: 20px;
+
+        box-shadow: var(--shadow);
+      }
+
+      .sidebar-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+
+        margin-bottom: 25px;
+
+        color: white;
+      }
+
+      .sidebar a {
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        padding: 14px 16px;
+
+        margin-bottom: 12px;
+
+        border-radius: 16px;
+
+        color: var(--soft-cream);
+
+        text-decoration: none;
+
+        transition: 0.3s ease;
+      }
+
+      .sidebar a:hover {
+        background: rgba(255, 255, 255, 0.08);
+
+        transform: translateX(5px);
+
+        color: white;
+      }
+
+      /* ================= CONTENT AREA ================= */
+
+      .content-area {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      /* ================= HERO ================= */
+
+      .hero-box {
+        background: linear-gradient(
+          135deg,
+          rgba(109, 76, 65, 0.88),
+          rgba(78, 52, 46, 0.92)
+        );
+
+        border-radius: 30px;
+
+        padding: 55px;
+
+        position: relative;
+
+        overflow: hidden;
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        box-shadow: var(--shadow-lg);
+      }
+
+      .hero-box::before {
+        content: "";
+
+        position: absolute;
+
+        width: 450px;
+        height: 450px;
+
+        background: rgba(255, 255, 255, 0.05);
+
+        border-radius: 50%;
+
+        top: -160px;
+        right: -120px;
+      }
+
+      .hero-box h1 {
+        font-size: 3rem;
+
+        font-weight: 800;
+
+        margin-bottom: 15px;
+
+        color: white;
+      }
+
+      .hero-box p {
+        color: var(--cream);
+
+        max-width: 700px;
+
+        line-height: 1.7;
+      }
+
+      /* ================= CARDS ================= */
+
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+
+        backdrop-filter: blur(16px);
+
+        border-radius: 28px;
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        overflow: hidden;
+
+        transition: 0.35s ease;
+
+        box-shadow: var(--shadow);
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+      }
+
+      .card-body {
+        padding: 28px;
+      }
+
+      /* ================= PHOTO GRID ================= */
+
+      .photo-grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+        gap: 24px;
+      }
+
+      .photo-item {
+        overflow: hidden;
+
+        border-radius: 24px;
+
+        position: relative;
+
+        box-shadow: var(--shadow);
+      }
+
+      .photo-item img {
+        width: 100%;
+
+        height: 260px;
+
+        object-fit: cover;
+
+        transition: 0.5s ease;
+      }
+
+      .photo-item:hover img {
+        transform: scale(1.08);
+      }
+
+      .photo-caption {
+        position: absolute;
+
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        padding: 20px;
+
+        background: linear-gradient(
+          to top,
+          rgba(34, 30, 30, 0.85),
+          transparent
+        );
+
+        color: white;
+      }
+
+      /* ================= FORMS ================= */
+
+      .form-control,
+      .form-select {
+        background: rgba(255, 255, 255, 0.08);
+
+        border: 1px solid rgba(249, 241, 241, 0.12);
+
+        border-radius: 14px;
+
+        padding: 14px 18px;
+
+        color: white;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        background: rgba(255, 255, 255, 0.12);
+
+        border-color: #a1887f;
+
+        box-shadow: 0 0 0 4px rgba(161, 136, 127, 0.15);
+
+        color: white;
+      }
+
+      .form-control::placeholder {
+        color: #d7c2b8;
+      }
+
+      label {
+        margin-bottom: 8px;
+        color: var(--soft-cream);
+        font-weight: 500;
+      }
+
+      /* ================= BUTTONS ================= */
+
+      .btn-primary {
+        background: linear-gradient(135deg, #6d4c41, #8d6e63);
+
+        border: none;
+
+        border-radius: 14px;
+
+        padding: 12px 24px;
+
+        font-weight: 600;
+
+        color: white;
+
+        transition: 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #8d6e63, #a1887f);
+
+        transform: translateY(-2px);
+      }
+
+      .btn-outline-primary {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+
+        color: var(--cream);
+
+        border-radius: 14px;
+
+        padding: 12px 24px;
+
+        transition: 0.3s ease;
+      }
+
+      .btn-outline-primary:hover {
+        background: rgba(255, 255, 255, 0.08);
+
+        color: white;
+      }
+
+      .btn-outline-danger {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+
+        color: #ffccbc;
+
+        border-radius: 14px;
+      }
+
+      .btn-outline-danger:hover {
+        background: rgba(255, 255, 255, 0.08);
+
+        color: white;
+      }
+
+      /* ================= ALERTS ================= */
+
+      .alert {
+        border-radius: 18px;
+
+        background: rgba(255, 255, 255, 0.06);
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        color: white;
+      }
+
+      /* ================= FOOTER ================= */
+
+      footer {
+        width: 94%;
+
+        margin: 40px auto 20px;
+
+        text-align: center;
+
+        color: #c7b1a8;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        padding-top: 20px;
+      }
+
+      /* ================= ANIMATION ================= */
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-in {
+        animation: fadeIn 0.6s ease forwards;
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 900px) {
+        .main-wrapper {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: relative;
+          top: 0;
+        }
+
+        .hero-box {
+          padding: 35px;
+        }
+
+        .hero-box h1 {
+          font-size: 2.2rem;
+        }
+        /* ================= BROWN ACTION BUTTONS ================= */
+
+        .btn-brown {
+          background: #a53a17 !important;
+          color: #171515 !important;
+          border: none !important;
+          padding: 8px 14px;
+          border-radius: 10px;
+          text-decoration: none !important;
+          font-weight: 600;
+          display: inline-block;
+          transition: 0.3s ease;
+        }
+
+        .btn-brown:hover {
+          background: #8d6e63 !important;
+          transform: translateY(-2px);
+          color: white !important;
+        }
+
+        /* EDIT BUTTON */
+        .btn-brown-outline {
+          border: 1px solid #6d4c41 !important;
+          color: #131211 !important;
+          padding: 8px 14px;
+          border-radius: 10px;
+          text-decoration: none !important;
+          font-weight: 600;
+          display: inline-block;
+          transition: 0.3s ease;
+        }
+
+        .btn-brown-outline:hover {
+          background: #6d4c41 !important;
+          color: white !important;
+          transform: translateY(-2px);
+        }
+
+        /* DELETE BUTTON */
+        .btn-brown-danger {
+          border: 1px solid #4e342e !important;
+          color: #ffccbc !important;
+          padding: 8px 14px;
+          border-radius: 10px;
+          text-decoration: none !important;
+          font-weight: 600;
+          display: inline-block;
+          transition: 0.3s ease;
+        }
+
+        .btn-brown-danger:hover {
+          background: #4e342e !important;
+          color: white !important;
+          transform: translateY(-2px);
+        }
+      }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'album_list' %}">
+          <i class="fas fa-camera-retro"></i>
+          E-Photo Album
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            {% if user.is_authenticated %}
+
+            <li class="nav-item me-3">
+              <span class="nav-link">
+                <i class="fas fa-user me-1"></i>
+                {{ user.username }}
+              </span>
+            </li>
+
+            <li class="nav-item">
+              <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                  <i class="fas fa-sign-out-alt me-1"></i>
+                  Logout
+                </button>
+              </form>
+            </li>
+
+            {% else %}
+
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'login' %}"> Login </a>
+            </li>
+
+            <li class="nav-item ms-2">
+              <a class="btn btn-primary btn-sm" href="{% url 'signup' %}">
+                Sign Up
+              </a>
+            </li>
+
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="main-wrapper">
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar">
+        <div class="sidebar-title">Dashboard</div>
+
+        <a href="{% url 'album_list' %}">
+          <i class="fas fa-images"></i>
+          My Albums
+        </a>
+
+        <a href="{% url 'album_create' %}">
+          <i class="fas fa-plus-circle"></i>
+          Create Album
+        </a>
+
+        <a href="{% url 'album_list' %}">
+          <i class="fas fa-clock"></i>
+          Recent Albums
+        </a>
+      </aside>
+      <!-- CONTENT -->
+
+      <main class="content-area">
+        <!-- HERO -->
+
+        <section class="hero-box">
+          <h1>Store Your Memories</h1>
+
+          <p>
+            A cinematic digital album crafted for preserving your favorite
+            photos with elegance, organization, and style.
+          </p>
+        </section>
+
+        <!-- ALERTS -->
+
+        {% if messages %} {% for message in messages %}
+
+        <div
+          class="alert alert-{{ message.tags }} alert-dismissible fade show"
+          role="alert"
+        >
+          {{ message }}
+
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="alert"
+          ></button>
+        </div>
+
+        {% endfor %} {% endif %}
+
+        <!-- PAGE CONTENT -->
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <p>© 2026 E-Photo Album · Crafted with Django & Cloudinary</p>
+    </footer>
+
+    <!-- Bootstrap -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
